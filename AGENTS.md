@@ -55,7 +55,7 @@ skills/            davinci-sdk/: usage guide and Claude Code skill (SKILL.md, re
 - Keep the plugin `name`, the skill directory and the frontmatter `name` as `davinci-sdk`. The marketplace entry and existing `davinci-sdk@vocdoni` installs depend on them; renaming needs a matching change in vocdoni/skills.
 - The frontmatter `description` (third person, at most 1024 characters) is all the model sees when deciding to load the skill. Update the API names it lists when they change.
 - Keep the "Not the Vochain sequencer" note in `SKILL.md`: the names collide.
-- Do not add `commands/`, `agents/`, `hooks/` or `.mcp.json` at the repo root; Claude Code would load them as part of the plugin.
+- Do not add `commands/`, `agents/`, `hooks/`, `bin/`, `output-styles/`, `workflows/`, `themes/`, `monitors/`, `.mcp.json` or `.lsp.json` at the repo root; Claude Code would load them as part of the plugin (files in `bin/` even land on the Bash PATH).
 - A skill-only change needs no changeset: it ships through the marketplace, not npm.
 
 ## Releases: Changesets
