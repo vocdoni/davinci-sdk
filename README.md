@@ -21,7 +21,7 @@ The built-in `optimism` network (OP Mainnet, chain 10) is the DAVINCI pre-produc
 - **Automatic** (`keyMode: 'dkg'`): a rotating committee of independent node operators holds the key. Nothing to prepare; results come a few minutes after the grace window. **Recommended for most elections.**
 - **Election committee** (`keyMode: 'council'` with a `ceremonyId`): a committee the organizer invites holds the key, set up in the Council app ([davinci-dkg-council](https://github.com/vocdoni/davinci-dkg-council)). Results stay locked until the ceremony opens decryption, on a scheduled date or when its organizer opens it.
 
-Ballots are proved under a pre-production ballot key from a phase-2 ceremony (davinci-circom v1.3.0, `CEREMONY.md`); a public ceremony replaces it before public production. During the pre-production phase both committees' circuits come from development trusted setups. [`docs/ai/references/key-modes.md`](docs/ai/references/key-modes.md) explains both options, how to create a process with each and what every results state means.
+Ballots are proved under a pre-production ballot key from a phase-2 ceremony (davinci-circom v1.3.0, `CEREMONY.md`); a public ceremony replaces it before public production. During the pre-production phase both committees' circuits come from development trusted setups. [`skills/davinci-sdk/references/key-modes.md`](skills/davinci-sdk/references/key-modes.md) explains both options, how to create a process with each and what every results state means.
 
 The rest of the stack: [davinci-sequencer](https://github.com/vocdoni/davinci-sequencer) (the node), [davinci-contracts](https://github.com/vocdoni/davinci-contracts) (the registry), [davinci-zkvm](https://github.com/vocdoni/davinci-zkvm) (batch and results proofs), [davinci-dkg](https://github.com/vocdoni/davinci-dkg) (committee keys) and [davinci-circom](https://github.com/vocdoni/davinci-circom) (the ballot circuit). The protocol is described in the [whitepaper](https://whitepaper.vocdoni.io).
 
@@ -108,7 +108,7 @@ const vote = await (async () => {
 const status = await voter.waitForVoteStatus(processId, vote.voteId); // settled, or error with a reason
 
 // Once the election has ended and its grace window has closed:
-// (to end early use organizer.closeProcessIn(processId, seconds) — see docs/ai/recipes/close-early.ts)
+// (to end early use organizer.closeProcessIn(processId, seconds) — see skills/davinci-sdk/recipes/close-early.ts)
 const results = await voter.waitForResults(processId);
 // results.questions[0].choices[i].total is a bigint
 for (const c of results.questions[0].choices) console.log(c.title, c.total.toString());
@@ -259,9 +259,10 @@ try {
 
 ## Documentation
 
-- [`docs/ai/SKILL.md`](docs/ai/SKILL.md): start here. The model, a short end-to-end example and a map from task to guide.
-- [`docs/ai/references/`](docs/ai/references): one guide per topic: setup, processes, key modes, the grace window, censuses, metadata, voting, nodes, receipts, results, ballot modes, the node client, the contracts, errors and the protocol.
-- [`docs/ai/recipes/`](docs/ai/recipes): runnable scripts for common tasks.
+- [`skills/davinci-sdk/SKILL.md`](skills/davinci-sdk/SKILL.md): start here. The model, a short end-to-end example and a map from task to guide.
+- [`skills/davinci-sdk/references/`](skills/davinci-sdk/references): one guide per topic: setup, processes, key modes, the grace window, censuses, metadata, voting, nodes, receipts, results, ballot modes, the node client, the contracts, errors and the protocol.
+- [`skills/davinci-sdk/recipes/`](skills/davinci-sdk/recipes): runnable scripts for common tasks.
+- For coding agents: the guides are the `davinci-sdk` skill. In Claude Code, `claude plugin marketplace add vocdoni/skills` then `claude plugin install davinci-sdk@vocdoni`; for other agents, `npx @vocdoni/skills install --plugin davinci-sdk`.
 - [`examples/script/`](examples/script): full elections against a configured deployment, including one on an on-chain census.
 - `llms.txt` and `llms-full.txt`: the same guides as an index and a single file, for tools that load documentation by URL ([llms.txt](https://raw.githubusercontent.com/vocdoni/davinci-sdk/main/llms.txt), [llms-full.txt](https://raw.githubusercontent.com/vocdoni/davinci-sdk/main/llms-full.txt)).
 - [`CHANGELOG.md`](CHANGELOG.md): release notes, including the migration from 1.x.

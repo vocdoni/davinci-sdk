@@ -74,4 +74,4 @@ A new process takes a few blocks to reach the nodes; the scripts retry a vote th
 - **`VoteError('unavailable')` for minutes:** the nodes ignore the process (a census they cannot load); `sdk.api.nodes.firstAnswer(n => n.getProcess(id))` shows their `note`.
 - **Results `timeout`:** the error names what the process still waits for, for example the node holding a sequencer key.
 
-The guides in [`docs/ai/`](../../docs/ai) cover each step in detail.
+The guides in [`skills/davinci-sdk/`](../../skills/davinci-sdk) cover each step in detail.

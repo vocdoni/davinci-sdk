@@ -38,7 +38,8 @@ test/
   helpers/        shared test utilities
 scripts/          ABI sync, documentation build and checks, live suite runner
 examples/script/  runnable elections on a configured deployment
-docs/ai/          guides (SKILL.md, references/, recipes/); llms.txt and llms-full.txt are built from them
+skills/           davinci-sdk/: guides and the davinci-sdk Claude Code skill (SKILL.md, references/, recipes/); llms.txt and llms-full.txt are built from them
+.claude-plugin/   the davinci-sdk plugin manifest
 ```
 
 ## Scripts
@@ -54,7 +55,7 @@ yarn test:anvil            # the anvil suite (needs Foundry)
 yarn test                  # both
 yarn test:e2e              # the live OP Mainnet suite; skipped unless DAVINCI_SDK_E2E is set
 yarn test:core             # unit tests of one area: also test:contracts, test:sequencer, test:census, test:crypto
-yarn docs:build            # rebuild llms.txt and llms-full.txt from docs/ai
+yarn docs:build            # rebuild llms.txt and llms-full.txt from skills/davinci-sdk
 yarn docs:check            # both are current, and every documentation code block type-checks
 yarn sync:abis <checkout>  # vendor the contract ABIs from a davinci-contracts checkout
 yarn lint-staged           # format and lint the staged files (no hook installs it)
@@ -98,7 +99,8 @@ The SDK mirrors the Rust implementation byte for byte, and its tests replay vect
 
 ## Documentation
 
-- A change of the public API updates the guides in `docs/ai/` in the same pull request. Run `yarn docs:build` after editing them, so `llms.txt` and `llms-full.txt` follow.
+- A change of the public API updates the guides in `skills/davinci-sdk/` in the same pull request. Run `yarn docs:build` after editing them, so `llms.txt` and `llms-full.txt` follow.
+- The guides are also the `davinci-sdk` Claude Code plugin, served from `main` by the vocdoni/skills marketplace with no version to bump; see AGENTS.md, Skills maintenance.
 - `yarn docs:check` type-checks every `ts` block of the README, SECURITY.md, the guides and the current major's CHANGELOG entries (changesets included, once versioned), plus the recipes and `examples/script`, against the SDK source. Mark a block that is not code as `ts nocheck`.
 - Use placeholders for node URLs and hosting in examples (`https://sequencer-1.example.org`).
 - Every user-visible change comes with a changeset, with migration notes for breaking ones (see [Changesets and releases](#changesets-and-releases)). Never edit [CHANGELOG.md](CHANGELOG.md) by hand.

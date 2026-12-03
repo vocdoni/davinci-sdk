@@ -1,0 +1,9 @@
+{
+  "name": "davinci-sdk",
+  "description": "Reference skill for the Vocdoni DAVINCI SDK (@vocdoni/davinci-sdk), the DavinciSDK facade for private, verifiable elections on OP Mainnet: setup and init(), createProcess, key modes and the grace window, censuses and the uploader, submitVote and vote statuses, receipts and results, ballot modes, multi-node failover, and the registry and node clients, with type-checked recipes.",
+  "author": { "name": "Vocdoni", "url": "https://vocdoni.io" },
+  "homepage": "https://github.com/vocdoni/davinci-sdk",
+  "repository": "https://github.com/vocdoni/davinci-sdk",
+  "license": "AGPL-3.0-only",
+  "keywords": ["claude-code", "skills", "vocdoni", "davinci", "voting", "zk", "op-mainnet", "sdk"]
+}

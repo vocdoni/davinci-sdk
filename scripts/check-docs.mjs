@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Type-checks the code in the documentation against the SDK source:
 //
-// - every ```ts / ```typescript block of README.md, SECURITY.md, docs/**/*.md
+// - every ```ts / ```typescript block of README.md, SECURITY.md, skills/**/*.md
 //   and the CHANGELOG entry of this major version (older entries show older
 //   APIs), compiled as its own module;
-// - docs/ai/recipes/*.ts and examples/script/src/*.ts, as they are.
+// - skills/davinci-sdk/recipes/*.ts and examples/script/src/*.ts, as they are.
 //
 // `@vocdoni/davinci-sdk` resolves to src/index.ts. A block without an import
 // of the SDK (or of ethers) gets one for the names it uses, and may use the
@@ -22,7 +22,7 @@ import ts from 'typescript';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const work = join(root, 'node_modules', '.cache', 'davinci-docs');
 
-const DOCS = ['README.md', 'SECURITY.md', 'CHANGELOG.md', ...markdownUnder('docs')];
+const DOCS = ['README.md', 'SECURITY.md', 'CHANGELOG.md', ...markdownUnder('skills')];
 // Where a file's checked part ends: the CHANGELOG's first entry of an older
 // major (`## [1.0.0] - …` by hand, `## 1.0.0` by Changesets).
 // A pending `major` changeset counts: the entries before it show APIs it removes.
@@ -40,7 +40,10 @@ const UNTIL = {
 };
 // The SDK's own module declarations (snarkjs, circomlibjs).
 const AMBIENT = filesUnder('src', '.d.ts').map(f => join(root, f));
-const CODE = [...filesUnder('docs/ai/recipes', '.ts'), ...filesUnder('examples/script/src', '.ts')];
+const CODE = [
+  ...filesUnder('skills/davinci-sdk/recipes', '.ts'),
+  ...filesUnder('examples/script/src', '.ts'),
+];
 
 // Free variables a block may use without declaring them.
 const GLOBALS = `import type {
