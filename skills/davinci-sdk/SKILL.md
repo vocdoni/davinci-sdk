@@ -1,6 +1,13 @@
+---
+name: davinci-sdk
+description: Guides code that uses the Vocdoni DAVINCI SDK (`@vocdoni/davinci-sdk` 6.x), the TypeScript SDK for private, verifiable DAVINCI elections on OP Mainnet (encrypted ballots, Groth16 proofs, zkVM-settled batches). Use it on imports from `@vocdoni/davinci-sdk`; the `DavinciSDK` facade and `init()`; `createProcess`, `submitVote`, `waitForVoteStatus`, `waitForResults`, `getVoteReceipt`; `VoteStatus` and `TxStatus`; key modes (`KeyMode`, DKG, dkg-locked, Council, `revealProcessKey`); the grace window and `closeProcessIn`; censuses (`OffchainCensus`, `OffchainDynamicCensus`, `OnchainCensus`, `CspCensus`, `PublishedCensus`); the `Uploader` for census files and metadata; sequencer nodes and failover; ballot modes and election presets; `ProcessRegistryService` and registry reverts. Also for intents like "create a DAVINCI election", "vote privately" or "read the results" when DAVINCI is in play. Not for voconed, the Vochain /v2 API or `@vocdoni/sdk`.
+---
+
 # Davinci SDK (`@vocdoni/davinci-sdk`)
 
 The TypeScript SDK for **DAVINCI**, Vocdoni's private, verifiable voting protocol. An election lives in a `ProcessRegistry` contract (the OP Mainnet pre-production deployment is built in). Voters encrypt their ballot under the election key, prove it valid with a Groth16 proof they compute themselves, sign the vote and send it to a **sequencer node**. Nodes batch ballots, re-encrypt them, prove each batch in a zkVM and settle it on the registry with the data in EIP-4844 blobs. After the end and a short **grace window**, the tally is decrypted by whoever holds the election key (a node, or a committee: the DKG key network or a Council) and stored on-chain.
+
+> **Not the Vochain sequencer.** Here "sequencer" and "node" mean a DAVINCI sequencer node, `vocdoni/davinci-sequencer` (its predecessor was `vocdoni/davinci-node`, once named `vocdoni-sequencer`). The current `vocdoni/vocdoni-sequencer` repo is something else: the single-node Vochain (`voconed`) behind the Vocdoni SaaS API, covered by the `vocdoni-sequencer` skill of the [vocdoni/skills](https://github.com/vocdoni/skills) marketplace. If a task names `voconed`, the Vochain `/v2` API, saas-backend or `@vocdoni/sdk`, it is not about DAVINCI.
 
 One facade, **`DavinciSDK`**, does all of it. The layers below it (`ProcessRegistryService`, the node clients, the census classes, the crypto primitives, the prover) are exported too, for the cases the facade does not cover.
 
