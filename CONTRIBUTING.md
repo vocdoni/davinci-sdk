@@ -38,7 +38,7 @@ test/
   helpers/        shared test utilities
 scripts/          ABI sync, documentation build and checks, live suite runner
 examples/script/  runnable elections on a configured deployment
-skills/davinci-sdk/ guides and the davinci-sdk Claude Code skill (SKILL.md, references/, recipes/); llms.txt and llms-full.txt are built from them
+skills/           davinci-sdk/: guides and the davinci-sdk Claude Code skill (SKILL.md, references/, recipes/); llms.txt and llms-full.txt are built from them
 .claude-plugin/   the davinci-sdk plugin manifest
 ```
 

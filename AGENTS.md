@@ -32,7 +32,7 @@ src/crypto/        protocol primitives src/prover/     ballot circuit files, sna
 src/protocol/      limits and pins mirrored from davinci-zkvm
 test/<area>/unit/  unit tests          test/anvil/     flows on real contracts
 test/fixtures/     vectors (never edit by hand)
-skills/davinci-sdk/  usage guide and Claude Code skill (SKILL.md, references/, recipes/)
+skills/            davinci-sdk/: usage guide and Claude Code skill (SKILL.md, references/, recipes/)
 .claude-plugin/    the davinci-sdk plugin manifest
 ```
 
