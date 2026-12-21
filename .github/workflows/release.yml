@@ -40,6 +40,10 @@ jobs:
     name: Version pull request or publish
     runs-on: ubuntu-latest
     needs: [tests]
+    env:
+      ## The .npmrc that setup-node writes references ${NODE_AUTH_TOKEN} and yarn 1
+      ## fails on an unset variable; npm publishes through OIDC.
+      NODE_AUTH_TOKEN: XXXXX-XXXXX-XXXXX-XXXXX
     permissions:
       contents: write       ## the version branch, the tag and the GitHub release
       pull-requests: write  ## the "Version Packages" pull request
