@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.0.2
+### Patch Changes
+
+
+
+- [#101](https://github.com/vocdoni/davinci-sdk/pull/101) [`219be75`](https://github.com/vocdoni/davinci-sdk/commit/219be7575a2c656859fd0221ee004b61d1cc0386) Thanks [@elboletaire](https://github.com/elboletaire)! - The usage guide moved from `docs/ai/` to `skills/davinci-sdk/`, and the README links follow it. The guide is also a Claude Code plugin now: `claude plugin install davinci-sdk@vocdoni`.
+
 ## 6.0.1
 ### Patch Changes
 
