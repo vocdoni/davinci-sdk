@@ -39,6 +39,7 @@ jobs:
   release:
     name: Version pull request or publish
     runs-on: ubuntu-latest
+    environment: npm  ## accepts only `main`
     needs: [tests]
     env:
       ## The .npmrc that setup-node writes references ${NODE_AUTH_TOKEN} and yarn 1

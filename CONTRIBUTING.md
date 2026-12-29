@@ -132,7 +132,7 @@ Releases are made with [Changesets](https://github.com/changesets/changesets). A
 Every push to `main` runs [`release.yml`](.github/workflows/release.yml), after the tests:
 
 1. While there are changesets on `main`, it opens or updates the **Version Packages** pull request. That pull request deletes the changesets, bumps `package.json` (the highest release type wins), prepends the new entry to `CHANGELOG.md` and rebuilds `llms-full.txt`.
-2. Merging the Version Packages pull request is the release: the workflow publishes the version to npm with trusted publishing, tags the commit as `v<version>` (for example `v2.1.0`) and creates the GitHub release with the CHANGELOG entry as its notes.
+2. Merging the Version Packages pull request is the release: the workflow publishes the version to npm with trusted publishing, from the `npm` environment, which only accepts `main`, tags the commit as `v<version>` (for example `v2.1.0`) and creates the GitHub release with the CHANGELOG entry as its notes.
 
 The Version Packages pull request is opened with the workflow's token, so GitHub runs no checks on it. The workflow runs the tests on the merge commit before it publishes, and a failure stops the release. Review the Version Packages pull request like any other. Don't edit it: the workflow rewrites it on every push to `main`. To fix the wording of an entry, edit its changeset on `main`.
 
